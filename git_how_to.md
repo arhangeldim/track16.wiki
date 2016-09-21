@@ -4,21 +4,21 @@
 3. Прочитать немного, что это такое (например, https://githowto.com/ru)
 
 # Репозиторий курса
-Репозиторий курса доступен здесь https://github.com/arhangeldim/messenger
+Репозиторий курса доступен здесь https://github.com/arhangeldim/track16
 Для начала работы, вам нужно сделать fork, нажмите соответствующую кнопку и вы получите копию нашего проекта в своем репозитории. (Читать на русском - http://zencoder.ru/git/fork-github/ на англ - https://help.github.com/articles/fork-a-repo/)
 
-Теперь у вас есть собственный репозиторий с нашим проектам по адресу https://github.com/[your_name]/messenger, дальнейшие действия проводятся с ним.
+Теперь у вас есть собственный репозиторий с нашим проектам по адресу https://github.com/[your_name]/track16, дальнейшие действия проводятся с ним.
 
 ## Клонируем репозиторий
 Локально на компьютере создаем папку, в которой будут хранится проекты, например /Users/Dima/git
 В ней зовем команду (точный адрес смотрите в своем репозитории, символ $ вводить не нужно, это просто метка, что мы вводим текст в консоли)
 
-    $ git clone https://github.com/[your_name]/messenger.git
+    $ git clone https://github.com/[your_name]/track16.git
 
 Теперь у вас есть локальная копия проекта, с которой уже можно работать
 Введите команду
 
-    $ cd messenger (перейти в папку с проектом)
+    $ cd track16 (перейти в папку с проектом)
     $ git status
 
 и удостоверьтесь, что все ок.
@@ -31,12 +31,12 @@
 
 Добавим связь с общекурсовым репозиторием (upstream) и проверим:
 
-    $ git remote add upstream https://github.com/arhangeldim/messenger.git
+    $ git remote add upstream https://github.com/arhangeldim/track16.git
     $ git remote -v
     origin  https://github.com/YOUR_USERNAME/YOUR_FORK.git (fetch)
     origin  https://github.com/YOUR_USERNAME/YOUR_FORK.git (push)
-    upstream  https://github.com/arhangeldim/messenger.git (fetch)
-    upstream  https://github.com/arhangeldim/messenger.git (push)
+    upstream  https://github.com/arhangeldim/track16.git (fetch)
+    upstream  https://github.com/arhangeldim/track16.git (push)
 
 ## Синхронизация с upstream
 Посколько задания выкладываются в upstream, вам нужно уметь вытягивать код оттуда. (https://help.github.com/articles/syncing-a-fork/)
@@ -133,7 +133,7 @@ Changes to be committed:
    Compressing objects: 100% (2/2), done.
    Writing objects: 100% (3/3), 324 bytes | 0 bytes/s, done.
    Total 3 (delta 0), reused 0 (delta 0)
-   To https://github.com/arhangeldim/messenger.git
+   To https://github.com/arhangeldim/track16.git
       385be4a..1f66dc3  HEAD -> arhangeldim-authorization
 ```
 
@@ -151,7 +151,7 @@ Changes to be committed:
 
 ![alt tag](https://raw.githubusercontent.com/arhangeldim/messenger/master/wiki/create_pull_req_1.png)
 
-Теперь вы перешли в мой репозиторий и готовы создать реквест в основной репозиторий. Проверьте, что создаете реквест в ветку arhangeldim/messenger::master из своей ветки с задачей (В примере Okriw/messenger::Okriw-authorization)
+Теперь вы перешли в мой репозиторий и готовы создать реквест в основной репозиторий. Проверьте, что создаете реквест в ветку arhangeldim/track16::master из своей ветки с задачей (В примере Okriw/messenger::Okriw-authorization)
 
 ![alt tag](https://raw.githubusercontent.com/arhangeldim/messenger/master/wiki/pull_request.png)
 
