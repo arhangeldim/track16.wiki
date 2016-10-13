@@ -37,42 +37,42 @@ class Engine {
 ```json
 
 {
-    "beans": [
-        {
-            "id": "carBean",
-            "clazz": "track.container.beans.Car",
-            "properties": [
-              {
-                  "name": "gear",
-                  "ref": "gearBean"
-              },
-              {
-                  "name": "gear",
-                  "ref": "gearBean"
-              }
-            ]
-      },
-        {
-            "id": "gearBean",
-            "clazz": "track.container.beans.Gear",
-            "properties": [
-              {
-                  "name": "count",
-                  "val": 6
-              }
-            ]
-      },
-      {
-          "id": "engineBean",
-          "clazz": "track.container.beans.Engine",
-          "properties": [
-            {
-                "name": "power",
-                "val": 200
-            }
-          ]
+  "beans": [
+    {
+      "id": "carBean",
+      "className": "track.container.beans.Car",
+      "properties": {
+        "gear": {
+          "name": "gear",
+          "ref": "gearBean"
+        },
+        "power": {
+          "name": "power",
+          "ref": "powerBean"
         }
-     ]
+      }
+    },
+    {
+      "id": "gearBean",
+      "className": "track.container.beans.Gear",
+      "properties": {
+        "count": {
+          "name": "count",
+          "value": 6
+        }
+      }
+    },
+    {
+      "id": "engineBean",
+      "className": "track.container.beans.Engine",
+      "properties": {
+        "power": {
+          "name": "power",
+          "value": 200
+        }
+      }
+    }
+  ]
 }
 ```
 
