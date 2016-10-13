@@ -1,14 +1,15 @@
 # Сроки сдачи. Оценка
 
-Оценивается из 18 баллов.
-Сдача до 25 марта 20-00 - полный балл
-Сдача после - штраф 50%
+Сдача до 03.11 (25 баллов)
 
+Пакет в репозитории track.container
 
 # Описание
-В соответствие с принципом внедрения зависимостей, при инициализации класса его компоненты должны быть внедрены снаружи через конструктор или с помощью геттеров. Также нужно создавать объекты в правильном порядке - то есть некоторые объекты должны быть созданы раньше, так как они требуются для создания других объектов.
+В соответствие с принципом внедрения зависимостей, при инициализации класса его компоненты должны быть внедрены снаружи через конструктор или с помощью геттеров.
 
-Классы содержат поля, которые могут быть примитивными типами или ссылками на объекты других классов (зависимости). Пусть есть xml конфигурация, описывающая все объекты, нужные в приложении и их зависимости. Проанализировав зависимости, можно установить порядок инициализации и проверить, что не существует циклических зависимостей. Далее, мы можем создать экземпляры классов в правильном порядке и использовать в своем приложении.
+Классы содержат поля, которые могут быть примитивными типами или ссылками на объекты других классов (зависимости).
+Пусть есть конфигурация, описывающая все объекты, нужные в приложении и их зависимости. Тогда прочитав конфигурацию и распарсив ее, мы получим полную информацию об объектах в нашей программе.
+На основании этой информации можно создавать запрашиваемые объекты. Такой инструмент называется контейнер объектов. 
 
 # Формат конфига
 
@@ -30,22 +31,22 @@ class Engine {
 
 ```
 
-конфиг может выглядеть так
+конфиг будет выглядеть так (в формате XML)
 
 ```xml
 
 <root>
 
-    <bean id="carBean" class="arhangel.dim.ioc.beans.Car">
+    <bean id="carBean" class="track.container.beans.Car">
         <property name="gear" ref="gearBean"/>
         <property name="engine" ref="engineBean"/>
     </bean>
 
-    <bean id="gearBean" class="arhangel.dim.ioc.beans.Gear">
+    <bean id="gearBean" class="track.container.beans.Gear">
         <property name="count" val="6"/>
     </bean>
 
-    <bean id="engineBean" class="arhangel.dim.ioc.beans.Engine">
+    <bean id="engineBean" class="track.container.beans.Engine">
         <property name="power" val="200"/>
     </bean>
 
@@ -81,10 +82,10 @@ car.setPower(power);
 
 # Задание
 
-1) (5 баллов) Даны классы Bean, Property, ValueType с комментариями. Написать класс XmlReader, который прочитает заданный xml файл, распарсит его и создаст список beans, соответствующий конфигу.
+1) Даны классы Bean, Property, ValueType с комментариями. Написать класс-реализацию ConfigReader, который прочитает заданный конфиг файл, распарсит его и создаст список beans, соответствующий конфигу.
 
 ```java
-class BeanXmlReader {
+interface ConfigReader {
 
     private static final String TAG_BEAN = "bean";
     private static final String TAG_PROPERTY = "property";
@@ -94,46 +95,17 @@ class BeanXmlReader {
     private static final String ATTR_BEAN_ID = "id";
     private static final String ATTR_BEAN_CLASS = "class";
 
-    public List<Bean> parseBeans(String pathToFile) {
-      ..
-    }
+    public List<Bean> parseBeans(String pathToFile);
 }
 
 ```
 
-2) (5 баллов) Теперь у вас есть список beans, у некоторых из них есть ref-зависимости, то есть ссылки на другие объекты. Нужно определить порядок инициализации. Будем считать, что bean - это вершина графа, а зависимости - это ребра между ними, тогда для определения порядка на графе достаточно отсортировать его. Поиск в глубину в графе - http://e-maxx.ru/algo/dfs. Топологическая сортировка - http://e-maxx.ru/algo/topological_sort и https://habrahabr.ru/post/100953/
-
-топологически отсортированный граф и будет правильным порядком для инициализации.
-Граф может быть представлен в виде списков смежностей.
-
-```java
-
-// в каждой вершине храним связанный бин
-class Vertex {
-  Bean bean;
-}
-
-class Graph {
-  Map<Vertex, List<Vertex>> vertices = new HashMap<>();
-
-  public Vertex addVertex(Bean value) {... }
-  public void addEdge(Vertex from, Vertex to) {... }
-  public boolean isConnected(Vertex v1, Vertex v2) {... }
-  public List<Vertex> getLinked(Vertex vertex) {... }
-  public List<Vertex> sort(){... }
-
-}
-
-```
-
-2*) (2 балла) Встроить проверку, что нет циклических зависимостей
-
-3) (5 баллов) Инстанцирование бинов
+2) Инстанцирование бинов
 После чтения полного конфига с помощью механизма reflection нужно инстанцировать наши объекты.
 
 Ключевой класс - Container
 ```
-package arhangel.dim.container;
+package track.container;
 
 public class Container {
     private List<Bean> beans;
@@ -155,7 +127,7 @@ public class Container {
 
     /**
      * Вернуть объект по имени класса
-     * Например, Car car = (Car) container.getByClass("arhangel.dim.container.Car")
+     * Например, Car car = (Car) container.getByClass("track.container.beans.Car")
      */
     public Object getByClass(String className) {
         return null;
@@ -169,7 +141,7 @@ public class Container {
 ```java
 
 Container container = new Container("config.xml");
-Car car = (Car) container.getByClass("arhangel.dim.container.beans.Car");
+Car car = (Car) container.getByClass("track.container.beans.Car");
 
 ```
 
@@ -195,20 +167,20 @@ public class Gear {
 
 То есть алгоритм такой
 
-1. Получить список бинов
+1. Получить список бинов (распарсить конфиг)
 
-2. Отсортировать в правильно порядке (или с помощью алгоритма - это доп балл или задать правильный порядок в xml)
-
-3. Последовательно проходить по списку и для каждого бина
+2. При запросе бина по имени или по классу, если такого бина еще не создано
 
     a. Вызывать дефолтный конструктор
 
-    b. Проходить по Property и устанавливать в поля соответствующие значения
+    b. Проходить по Property и устанавливать в поля соответствующие значения. Если объект, который запрашивается в ref еще не создан, то нужно его создать. Также тут нужно обработать ситуацию, когда возникает циклическая зависимость между объектами (то есть для создания объекта A требуется объект Б, а для создания Б - объект А)
 
     c. Созданный объект сохранять в Map\<String, Object\> objByName (маппинг ИмяБина->Объект) и в Map\<String, Object\> objByClassName (маппинг ИмяКласса -> Объект )
+    
+    d. Если такой бин уже создан, то просто вернуть его (Все бины - синглтоны!)
 
 
-4*) (1 балл) В пункте 3b вместо установки значения в поле вызывать метод set<ИмяПоля>
+3. Для установки значения в поле вызывать метод set<ИмяПоля> (то есть через reflection получить объект Method для установки конкретного поля)
 
 
 
