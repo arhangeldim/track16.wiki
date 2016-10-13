@@ -16,6 +16,7 @@
 Для проекта с классами
 
 ```java
+
 class Car {
   private Engine engine;
   private Gear gear;
@@ -31,27 +32,48 @@ class Engine {
 
 ```
 
-конфиг будет выглядеть так (в формате XML)
+конфиг будет выглядеть так (в формате JSON)
 
-```xml
+```json
 
-<root>
-
-    <bean id="carBean" class="track.container.beans.Car">
-        <property name="gear" ref="gearBean"/>
-        <property name="engine" ref="engineBean"/>
-    </bean>
-
-    <bean id="gearBean" class="track.container.beans.Gear">
-        <property name="count" val="6"/>
-    </bean>
-
-    <bean id="engineBean" class="track.container.beans.Engine">
-        <property name="power" val="200"/>
-    </bean>
-
-</root>
-
+{
+    "beans": [
+        {
+            "id": "carBean",
+            "clazz": "track.container.beans.Car",
+            "properties": [
+              {
+                  "name": "gear",
+                  "ref": "gearBean"
+              },
+              {
+                  "name": "gear",
+                  "ref": "gearBean"
+              }
+            ]
+      },
+        {
+            "id": "gearBean",
+            "clazz": "track.container.beans.Gear",
+            "properties": [
+              {
+                  "name": "count",
+                  "val": 6
+              }
+            ]
+      },
+      {
+          "id": "engineBean",
+          "clazz": "track.container.beans.Engine",
+          "properties": [
+            {
+                "name": "power",
+                "val": 200
+            }
+          ]
+        }
+     ]
+}
 ```
 
 * root - корневой элемент конфига
@@ -79,23 +101,46 @@ car.setPower(power);
 
 ```
 
+# Чтение конфига
+
+Для чтения конфига в формате Json будем использовать библиотеку Jackson
+Туториалы, примеры:
+http://www.studytrails.com/java/json/jackson-create-json/
+http://www.journaldev.com/2324/jackson-json-java-parser-api-example-tutorial
+
+Пример чтения конфига:
+
+```java
+public class YourClass {
+    public int value;
+    
+    // need empty constractor
+    public YourClass() {
+    }
+    
+    // need default constructor
+    public YourClass(int value) {
+        this.value = value;
+    }
+}
+
+public void readJson() {
+    ObjectMapper mapper = new ObjectMapper();
+    YourClass yourClass = mapper.readValue(new File("/path/to/file"), YourClass.class);
+}
+```
 
 # Задание
 
-1) Даны классы Bean, Property, ValueType с комментариями. Написать класс-реализацию ConfigReader, который прочитает заданный конфиг файл, распарсит его и создаст список beans, соответствующий конфигу.
+1) Даны классы Root, Bean, Property. Написать класс-реализацию ConfigReader, который прочитает заданный конфиг файл, распарсит его и создаст список beans, соответствующий конфигу.
 
 ```java
-interface ConfigReader {
 
-    private static final String TAG_BEAN = "bean";
-    private static final String TAG_PROPERTY = "property";
-    private static final String ATTR_NAME = "name";
-    private static final String ATTR_VALUE = "val";
-    private static final String ATTR_REF = "ref";
-    private static final String ATTR_BEAN_ID = "id";
-    private static final String ATTR_BEAN_CLASS = "class";
-
-    public List<Bean> parseBeans(String pathToFile);
+public class ConfigReader {
+    // чтение конфига с помощью библиотеки Jackson
+    public Root readConfig(String pathToConfigFile) {
+        return null;
+    }
 }
 
 ```
@@ -140,7 +185,7 @@ public class Container {
 
 ```java
 
-Container container = new Container("config.xml");
+Container container = new Container("config.json");
 Car car = (Car) container.getByClass("track.container.beans.Car");
 
 ```
