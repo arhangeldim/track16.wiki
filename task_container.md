@@ -43,36 +43,36 @@ class Engine {
     {
       "id": "carBean",
       "className": "track.container.beans.Car",
-      "properties": {
-        "gear": {
+      "properties": [
+        {
           "name": "gear",
           "ref": "gearBean"
         },
-        "engine": {
+        {
           "name": "engine",
           "ref": "engineBean"
         }
-      }
+      ]
     },
     {
       "id": "gearBean",
       "className": "track.container.beans.Gear",
-      "properties": {
-        "count": {
+      "properties": [
+        {
           "name": "count",
-          "value": 6
+          "val": "6"
         }
-      }
+      ]
     },
     {
       "id": "engineBean",
       "className": "track.container.beans.Engine",
-      "properties": {
-        "power": {
+      "properties": [
+        {
           "name": "power",
-          "value": 200
+          "val": "200"
         }
-      }
+      ]
     }
   ]
 }
