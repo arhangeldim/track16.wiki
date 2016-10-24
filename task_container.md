@@ -58,7 +58,7 @@ class Engine {
       "properties": {
         "count": {
           "name": "count",
-          "value": 6
+          "val": 6
         }
       }
     },
@@ -68,7 +68,7 @@ class Engine {
       "properties": {
         "power": {
           "name": "power",
-          "value": 200
+          "val": 200
         }
       }
     }
