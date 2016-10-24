@@ -34,6 +34,8 @@ class Engine {
 
 конфиг будет выглядеть так (в формате JSON)
 
+##JSON
+
 ```json
 
 {
@@ -41,40 +43,65 @@ class Engine {
     {
       "id": "carBean",
       "className": "track.container.beans.Car",
-      "properties": {
-        "gear": {
+      "properties": [
+        {
           "name": "gear",
           "ref": "gearBean"
         },
-        "power": {
-          "name": "power",
-          "ref": "powerBean"
+        {
+          "name": "engine",
+          "ref": "engineBean"
         }
-      }
+      ]
     },
     {
       "id": "gearBean",
       "className": "track.container.beans.Gear",
-      "properties": {
-        "count": {
+      "properties": [
+        {
           "name": "count",
-          "val": 6
+          "val": "6"
         }
-      }
+      ]
     },
     {
       "id": "engineBean",
       "className": "track.container.beans.Engine",
-      "properties": {
-        "power": {
+      "properties": [
+        {
           "name": "power",
-          "val": 200
+          "val": "200"
         }
-      }
+      ]
     }
   ]
 }
 ```
+
+##XML
+
+
+```xml
+
+<root>
+
+    <bean id="carBean" class="track.container.beans.Car">
+        <property name="gear" ref="gearBean"/>
+        <property name="engine" ref="engineBean"/>
+    </bean>
+
+    <bean id="gearBean" class="track.container.beans.Gear">
+        <property name="count" val="6"/>
+    </bean>
+
+    <bean id="engineBean" class="track.container.beans.Engine">
+        <property name="power" val="200"/>
+    </bean>
+
+</root>
+
+```
+
 
 * root - корневой элемент конфига
 * bean - описание экземпляра класса (его полей)
@@ -101,7 +128,8 @@ car.setPower(power);
 
 ```
 
-# Чтение конфига
+## Чтение конфига
+### JSON
 
 Для чтения конфига в формате Json будем использовать библиотеку Jackson
 Туториалы, примеры:
@@ -130,15 +158,19 @@ public void readJson() {
 }
 ```
 
+### XML
+
+XML парсится встроенными стредствами Java https://javaswing.wordpress.com/2010/03/14/java_dom_xml/
+
 # Задание
 
-1) Даны классы Root, Bean, Property. Написать класс-реализацию ConfigReader, который прочитает заданный конфиг файл, распарсит его и создаст список beans, соответствующий конфигу.
+1) Даны классы в пакете container: ValueType, Bean, Property. Написать класс-реализацию ConfigReader, который прочитает заданный конфиг файл, распарсит его и создаст список beans, соответствующий конфигу.
 
 ```java
 
 public class ConfigReader {
     // чтение конфига с помощью библиотеки Jackson
-    public Root readConfig(String pathToConfigFile) {
+    public List<Bean> readConfig(String pathToConfigFile) {
         return null;
     }
 }
@@ -210,7 +242,14 @@ public class Gear {
 
 ```
 
-То есть алгоритм такой
+
+### ValueType
+
+Если valueType == REF, то это означает, что поле ссылочного значения, ему нужно передать ссылку на бин с заданным именем. Если == VAL - то это значит, что поле примитивного типа.
+Нужно распознать примитивный тип поля и правильно сконверить значение из конфига. Тип поля можно определить по информации из объекта Class, соответствующего бина.
+
+
+## Алгоритм
 
 1. Получить список бинов (распарсить конфиг)
 
@@ -220,12 +259,13 @@ public class Gear {
 
     b. Проходить по Property и устанавливать в поля соответствующие значения. Если объект, который запрашивается в ref еще не создан, то нужно его создать. Также тут нужно обработать ситуацию, когда возникает циклическая зависимость между объектами (то есть для создания объекта A требуется объект Б, а для создания Б - объект А)
 
-    c. Созданный объект сохранять в Map\<String, Object\> objByName (маппинг ИмяБина->Объект) и в Map\<String, Object\> objByClassName (маппинг ИмяКласса -> Объект )
+    c. Созданный объект сохранять Container в Map\<String, Object\> objByName (маппинг ИмяБина->Объект) и в Map\<String, Object\> objByClassName (маппинг ИмяКласса -> Объект )
     
     d. Если такой бин уже создан, то просто вернуть его (Все бины - синглтоны!)
 
 
 3. Для установки значения в поле вызывать метод set<ИмяПоля> (то есть через reflection получить объект Method для установки конкретного поля)
+
 
 
 
